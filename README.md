@@ -1,108 +1,128 @@
 # Dorj (دورج) — Smart App Store & Auto-Installer
 
-**Dorj** (درج — meaning "box" or "package") is the next-generation evolution of **Nasb-Yar**, the nationally awarded Windows software installer. 
+**Dorj** (درج — meaning "box" or "package") is the next-generation evolution of **Nasb-Yar**, the nationally awarded Windows software installer.
 
-Moving beyond a simple installer, Dorj is designed as a comprehensive, client-server based **Smart App Store and Package Manager** for Windows. It aims to discover, install, bundle, and manage Windows applications seamlessly, providing a modern and secure experience for users.
+Moving beyond a simple installer, Dorj is a client-server **Smart App Store and Package Manager** for Windows: a FastAPI backend that decides what to install and a native Windows desktop client that performs the local installation safely.
 
-*(Note: This project is currently in active development.)*
+*(Note: this project is in active development. The backend V1 and the native Windows client are implemented and tested; public release is pending production deployment, code signing and OS-matrix verification.)*
 
 ---
 
-## ✨ Vision & Key Features
+## ✨ Key Features (implemented)
 
-Dorj is built to solve the fragmentation of software installation and management on Windows. 
-
-- **Intelligent Discovery:** Search and discover applications using natural language (Persian/English) powered by AI.
-- **Automated Installation:** Download, extract, and silently install software across various formats (EXE, MSI, ZIP, 7z, RAR).
-- **Hardware-Aware Selection:** Automatically detects system specifications (GPU, CPU, RAM) and reads the Windows Registry to select the most compatible software version.
-- **Comprehensive Management:** View, manage, and uninstall installed applications from a unified interface.
-- **AI-Assisted Bundling:** Generate and apply custom scripts for software configuration or specific package requirements.
-- **High-Speed Downloading:** Multi-threaded, chunk-based downloading for large packages.
+- **Intelligent Discovery:** single-application recommendation from natural-language Persian/English requests, catalog resolution, and search across Soft98, P30Download and YasDownload.
+- **Server-Driven Installation:** a Decision Engine plans each installation step and sends allow-listed actions to the client, with checkpoints, bounded retries, pause/resume and backtracking.
+- **Controlled Download & Extraction:** resumable streaming downloads with `.part` staging and integrity checks; built-in ZIP extraction with path-traversal/symlink/limit protection; optional external 7z/UnRAR support for 7z/RAR packages.
+- **Safe Installer Execution:** verified silent-argument recipes for MSI, Inno Setup, NSIS and WiX Burn; unknown installers run interactively; single-instance mutex; UAC elevation only when required.
+- **Post-Install Verification:** Windows uninstall-registry detection, version comparison and a duplicate-install guard.
+- **Native Windows Client:** C++17 + wxWidgets 3.4 desktop app with portable x86/x64 builds, Online and Free/Local modes, and a controlled installer automation layer.
+- **Accounts & Administration:** JWT authentication with rotating refresh tokens, quota/plans/payments/credit ledger, and an owner-only admin panel with mandatory TOTP.
 
 ---
 
 ## 🛠 Tech Stack
 
-Dorj is built with a modern, decoupled client-server architecture:
+**Backend**
+- **Framework:** FastAPI + Pydantic
+- **Database:** SQLite (WAL, raw SQL repository layer; schema v10)
+- **Worker:** DB-backed queue with leases, heartbeat and solution cache/refresh
+- **Search Core:** Playwright, httpx, BeautifulSoup with a deterministic scorer
+- **Auth & Security:** JWT (HS256), bcrypt passwords, opaque rotating refresh tokens, rate limits
+- **AI Integration:** OpenAI-compatible API (GapGPT) for recommendation parsing
 
-**Backend:**
-- **Framework:** FastAPI (Python)
-- **Database:** SQLite (managed via SQLAlchemy)
-- **Authentication:** JWT (JSON Web Tokens)
-- **System Integration:** Windows Registry (`winreg`), `psutil`, `PyAutoGUI`, `pywinauto`, `Selenium` (for web automation)
-- **AI Integration:** OpenAI-compatible APIs
-
-**Frontend:**
-- **Framework:** React
-- **Build Tool:** Vite
-- **Language:** TypeScript
+**Client**
+- **Language / UI:** C++17, wxWidgets 3.4 (static, MSW)
+- **Networking:** libcurl 8.11 + OpenSSL 3.0 (static, TLS 1.2+)
+- **Build:** CMake + Ninja, MinGW-w64 (x86 and x64 portable builds)
 
 ---
 
 ## 🏗 Architecture Overview
 
-Dorj operates on a robust API-driven architecture, separating the core logic from the user interface:
+1. **Native Client (Windows desktop):** wxWidgets UI, local download/extract/install engine, Online mode (backend-driven) and Free/Local mode (no account required).
+2. **Backend V1 (FastAPI):** versioned REST API (`/api/v1`), authentication, catalog, jobs, recommendation, Decision Engine, billing and admin endpoints.
+3. **Worker:** DB-backed job queue with leases/heartbeat, Playwright search pipeline and version-isolated solution cache.
+4. **Data Layer:** SQLite (WAL) with migrations, solution cache and stable per-installation device identity.
 
-1. **Client (Frontend):** A React/TypeScript web interface that communicates with the backend via REST APIs. Provides a seamless UI for discovering and managing apps.
-2. **Core Server (Backend):** A FastAPI application that handles business logic, database operations, file processing, and system-level automation. 
-3. **Database:** SQLAlchemy ORM mapping to a local SQLite database for persistent storage of user data, app catalogs, and installation history.
-4. **Automation Engine:** A secure execution layer handling downloads, extractions, and silent installations.
+Earlier Tauri/WebView2 and legacy clients are archived under `archive/obsolete-builds/`; the current client lives in `client/native`.
 
 ---
 
 ## ⚠️ Limitations & Roadmap
-- Currently targeting the **Windows** platform.
-- Automated installation success rate is highly dependent on standard installer configurations (aiming for ~80%+ of single-file applications).
-- Future updates will include advanced bundling features, extended AI capabilities, and potentially multi-platform support.
+
+- Windows only (x86/x64 portable builds).
+- Local release candidate for manual testing — **not yet ready for public release**: no production HTTPS endpoint is configured, binaries are unsigned, and Windows 7 SP1/8/8.1/11 plus ARM64 remain unverified.
+- The payment provider is a sandbox/fake provider until a real gateway is selected.
+- Roadmap: code signing, production deployment, broader OS-matrix verification and signed auto-updates.
+
+---
+
+## 🔗 Related
+
+- [Nasb-Yar](https://github.com/m-Researcher-Dev/nasb-yar) — previous generation Windows installer (Young Khwarizmi Festival national award).
 
 ---
 
 ## 📄 License
+
 This project is currently in development. License details will be announced upon the first stable release.
 
 ---
+---
+
 # دورج (Dorj) — فروشگاه هوشمند و نصب‌کننده خودکار نرم‌افزار
 
-**دورج** (به معنای جعبه یا پکیج) نسل جدید و تکامل‌یافته‌ی **نصب‌یار** (برنده رتبه سوم کشوری جشنواره خوارزمی) است. 
+**دورج** (به معنای جعبه یا پکیج) نسل جدید و تکامل‌یافته‌ی **نصب‌یار** (برنده رتبه سوم کشوری جشنواره خوارزمی) است.
 
-دورج فراتر از یک نصب‌کننده ساده، به عنوان یک **فروشگاه هوشمند و مدیر پکیج** با معماری کلاینت-سرور برای ویندوز طراحی شده است. هدف این پروژه، کشف، نصب، مدیریت و یکپارچه‌سازی نرم‌افزارهای ویندوز با تجربه‌ای مدرن و امن است.
+دورج فراتر از یک نصب‌کننده ساده، یک **فروشگاه هوشمند و مدیر پکیج** با معماری کلاینت-سرور برای ویندوز است: بک‌اند FastAPI تصمیم می‌گیرد چه چیزی نصب شود و کلاینت بومی ویندوز عملیات نصب را به‌صورت امن روی سیستم انجام می‌دهد.
 
-*(توجه: این پروژه در حال حاضر در مرحله توسعه فعال قرار دارد.)*
+*(توجه: این پروژه در حال توسعه فعال است. بک‌اند V1 و کلاینت بومی ویندوز پیاده‌سازی و تست شده‌اند؛ انتشار عمومی منوط به استقرار تولیدی، امضای دیجیتال و تأیید نسخه‌های مختلف ویندوز است.)*
 
-## ✨ چشم‌انداز و ویژگی‌های کلیدی
+## ✨ ویژگی‌های کلیدی (پیاده‌سازی‌شده)
 
-- **کشف هوشمند:** جستجو و کشف برنامه‌ها با استفاده از زبان طبیعی (فارسی/انگلیسی) به کمک هوش مصنوعی.
-- **نصب کاملاً خودکار:** دانلود، استخراج و نصب بی‌صدا (Silent Install) نرم‌افزارها در فرمت‌های مختلف (EXE, MSI, ZIP, 7z, RAR).
-- **انتخاب سازگار با سخت‌افزار:** تشخیص خودکار مشخصات سیستم و خواندن رجیستری ویندوز برای انتخاب بهترین نسخه سازگار.
-- **مدیریت جامع:** مشاهده، مدیریت و حذف (Uninstall) نرم‌افزارهای نصب‌شده از یک رابط کاربری یکپارچه.
-- **دانلود پرسرعت:** دانلود چندنخی (Multi-threaded) و مبتنی بر Chunk برای پکیج‌های حجیم.
+- **کشف هوشمند:** پیشنهاد تک‌برنامه‌ای از درخواست فارسی/انگلیسی زبان طبیعی، تطبیق با کاتالوگ و جستجو در Soft98، P30Download و YasDownload.
+- **نصب سرورمحور:** موتور تصمیم (Decision Engine) مراحل نصب را برنامه‌ریزی می‌کند و اقدام‌های مجاز را به کلاینت می‌فرستد؛ همراه با Checkpoint، تلاش مجدد محدود، توقف/ادامه و بازگشت.
+- **دانلود و استخراج کنترل‌شده:** دانلود استریم قابل‌ادامه با فایل موقت `.part` و بررسی یکپارچگی؛ استخراج درون‌برنامه‌ای ZIP با محافظت در برابر Path Traversal/Symlink و محدودیت حجم؛ پشتیبانی اختیاری از 7z/RAR با ابزار خارجی.
+- **اجرای امن نصب‌کننده:** دستورهای تأییدشده برای نصب بی‌صدا در MSI، Inno Setup، NSIS و WiX Burn؛ نصب‌کننده‌های ناشناخته به‌صورت تعاملی اجرا می‌شوند؛ قفل تک‌نمونه؛ درخواست UAC فقط در صورت نیاز.
+- **تأیید پس از نصب:** تشخیص برنامه از رجیستری Uninstall ویندوز، مقایسه نسخه و جلوگیری از نصب تکراری.
+- **کلاینت بومی ویندوز:** اپلیکیشن C++17 + wxWidgets 3.4 با بیلدهای پرتابل x86/x64، حالت‌های Online و Free/Local و لایه اتوماسیون کنترل‌شده نصب‌کننده.
+- **حساب کاربری و مدیریت:** احراز هویت JWT با Refresh Token چرخشی، سهمیه/طرح‌ها/پرداخت/دفتر اعتبار و پنل ادمین مخصوص مالک با TOTP اجباری.
 
 ## 🛠 تکنولوژی‌ها
 
-**بک‌اند:**
-- **فریمورک:** FastAPI (Python)
-- **دیتابیس:** SQLite (مدیریت شده با SQLAlchemy)
-- **احراز هویت:** JWT
-- **یکپارچه‌سازی با سیستم:** Windows Registry (`winreg`), `psutil`, `PyAutoGUI`, `pywinauto`, `Selenium`
-- **هوش مصنوعی:** APIهای سازگار با OpenAI
+**بک‌اند**
+- **فریمورک:** FastAPI + Pydantic
+- **دیتابیس:** SQLite (حالت WAL، لایه Repository با SQL خام؛ اسکیما نسخه ۱۰)
+- **Worker:** صف مبتنی بر دیتابیس با Lease، Heartbeat و کش/به‌روزرسانی راه‌حل
+- **هسته جستجو:** Playwright، httpx، BeautifulSoup با امتیازدهی قطعی
+- **احراز هویت و امنیت:** JWT (HS256)، رمز عبور bcrypt، Refresh Token چرخشی، محدودیت نرخ درخواست
+- **هوش مصنوعی:** API سازگار با OpenAI (GapGPT) برای تحلیل پیشنهاد
 
-**فرانت‌اند:**
-- **فریمورک:** React
-- **ابزار بیلد:** Vite
-- **زبان:** TypeScript
+**کلاینت**
+- **زبان / رابط کاربری:** C++17، wxWidgets 3.4 (استاتیک، MSW)
+- **شبکه:** libcurl 8.11 + OpenSSL 3.0 (استاتیک، TLS 1.2+)
+- **بیلد:** CMake + Ninja، MinGW-w64 (بیلد پرتابل x86 و x64)
 
 ## 🏗 معماری کلی
 
-دورج بر پایه یک معماری مدرن و مبتنی بر API بنا شده است:
-1. **کلاینت:** یک رابط کاربری وب مبتنی بر React که از طریق REST API با بک‌اند ارتباط برقرار می‌کند.
-2. **سرور اصلی:** اپلیکیشن FastAPI که منطق تجاری، عملیات دیتابیس و اتوماسیون سطح سیستم را مدیریت می‌کند.
-3. **دیتابیس:** لایه ORM مبتنی بر SQLAlchemy روی SQLite برای ذخیره‌سازی پایدار.
-4. **موتور اتوماسیون:** لایه اجرایی امن برای مدیریت دانلود، استخراج و نصب بی‌صدا.
+1. **کلاینت بومی (ویندوز):** رابط wxWidgets، موتور محلی دانلود/استخراج/نصب، حالت Online (سرورمحور) و حالت Free/Local (بدون نیاز به حساب).
+2. **بک‌اند V1 (FastAPI):** REST API نسخه‌دار (`/api/v1`)، احراز هویت، کاتالوگ، کارها، پیشنهاد، Decision Engine، پرداخت و مدیریت.
+3. **Worker:** صف کار مبتنی بر دیتابیس با Lease/Heartbeat، خط لوله جستجوی Playwright و کش راه‌حل نسخه‌محور.
+4. **لایه داده:** SQLite (WAL) با Migration، کش راه‌حل و شناسه پایدار نصب دستگاه.
+
+کلاینت‌های قدیمی Tauri/WebView2 و نسخه‌های Legacy در `archive/obsolete-builds/` بایگانی شده‌اند؛ کلاینت فعلی در `client/native` قرار دارد.
 
 ## ⚠️ محدودیت‌ها و چشم‌انداز
-- در حال حاضر فقط برای سیستم‌عامل **ویندوز** توسعه می‌یابد.
-- نرخ موفقیت نصب خودکار به پیکربندی استاندارد نصب‌کننده‌ها بستگی دارد (هدف‌گذاری روی ۸۰٪+ برنامه‌های تک‌فایله).
-- آپدیت‌های آینده شامل قابلیت‌های پیشرفته بسته‌بندی، قابلیت‌های گسترده‌تر هوش مصنوعی و احتمالاً پشتیبانی از چند پلتفرم خواهد بود.
+
+- فقط ویندوز (بیلد پرتابل x86/x64).
+- نسخه کاندید انتشار محلی برای تست دستی — **هنوز آماده انتشار عمومی نیست**: آدرس HTTPS تولیدی تنظیم نشده، باینری‌ها امضا نشده‌اند و ویندوز 7 SP1/8/8.1/11 و ARM64 تأیید نشده‌اند.
+- ارائه‌دهنده پرداخت تا انتخاب درگاه واقعی، یک ارائه‌دهنده آزمایشی (fake) است.
+- چشم‌انداز: امضای کد، استقرار تولیدی، تأیید نسخه‌های بیشتر ویندوز و به‌روزرسانی خودکار امضاشده.
+
+## 🔗 مرتبط
+
+- [نصب‌یار (Nasb-Yar)](https://github.com/m-Researcher-Dev/nasb-yar) — نسل قبلی نصب‌کننده ویندوز (برنده رتبه کشوری جشنواره جوان خوارزمی).
 
 ## 📄 مجوز
+
 این پروژه در حال توسعه است. جزئیات مجوز در اولین نسخه پایدار اعلام خواهد شد.
