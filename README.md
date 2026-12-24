@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="assets/dorj-banner.svg" alt="DORJ project banner" width="100%">
+
+</div>
+
 # Dorj (دورج) — Smart App Store & Auto-Installer
 
 **Dorj** (درج — meaning "box" or "package") is the next-generation evolution of **Nasb-Yar**, the nationally awarded Windows software installer.
