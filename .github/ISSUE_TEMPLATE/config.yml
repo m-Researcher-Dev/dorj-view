@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/m-Researcher-Dev/dorj-view/blob/main/SECURITY.md
+    about: Read how to report security vulnerabilities safely without public exploit details.
+  - name: DORJ Desktop documentation
+    url: https://github.com/m-Researcher-Dev/dorj-view#documentation
+    about: Installation, user guide, system requirements, troubleshooting, and release notes.

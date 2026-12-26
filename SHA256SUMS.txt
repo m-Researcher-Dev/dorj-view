@@ -1,0 +1,4 @@
+6c7c400d7fa472e05f4f129b6be52d07b719f2bbe6e0d01be871206a4d8a4222  DORJ-1.1.0-windows-x64-portable.zip
+055ecdb4da08c94abd4005cd130c2d4cb9d7a62414b6cac53a3e3eb863843a5e  DORJ-1.1.0-windows-x64-setup.exe
+7444885ac49238df23a4bda87e17b926260aacf6b46f53dcefb90d88f99f05b6  DORJ-1.1.0-windows-x86-portable.zip
+f5eb6f2559c1af365f4929afd81c1b30cdc65afdf940db97b1fe453fa27cda82  DORJ-1.1.0-windows-x86-setup.exe

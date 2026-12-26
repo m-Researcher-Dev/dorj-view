@@ -1,11 +1,12 @@
 name: Feature request
-description: Suggest a focused improvement for this project.
+description: Suggest a focused improvement for DORJ Desktop documentation or distribution.
 title: "[Feature]: "
 labels: []
 body:
   - type: markdown
     attributes:
-      value: "Please describe the problem or use case first. Keep suggestions aligned with the project's documented scope."
+      value: |
+        Please describe the problem or use case first. Keep suggestions aligned with the project's documented scope and current verified status. Do not include secrets or private server details.
   - type: textarea
     id: problem
     attributes:
@@ -17,7 +18,7 @@ body:
     id: proposal
     attributes:
       label: Proposed solution
-      description: Describe the behavior you would like to see.
+      description: Describe the documentation, distribution, or usability change you would like to see.
     validations:
       required: true
   - type: textarea

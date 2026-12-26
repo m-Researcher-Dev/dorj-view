@@ -1,0 +1,19 @@
+# Release binaries belong on GitHub Releases, never in Git history
+*.exe
+*.msi
+*.msp
+*.zip
+*.7z
+*.rar
+
+# Local/private files that must never be committed
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pfx
+*.p12
+*.key
+*.pem

@@ -1,54 +1,96 @@
-name: Bug report
-description: Report a reproducible problem in this project.
+name: Bug report (DORJ Desktop)
+description: Report a reproducible issue with DORJ Desktop or its distribution documentation.
 title: "[Bug]: "
 labels: []
 body:
   - type: markdown
     attributes:
-      value: "Thanks for helping improve this project. Please remove private information, tokens, and personal data before submitting."
-  - type: input
-    id: version
+      value: |
+        Thanks for testing DORJ Desktop! Do not include passwords, session tokens, private server addresses, or personal paths in issues or logs. Security vulnerabilities should follow SECURITY.md instead of being posted publicly.
+  - type: dropdown
+    id: package
     attributes:
-      label: Version or commit
-      description: Which release, version, or commit are you using?
-      placeholder: "e.g. main @ abc1234"
+      label: Package used
+      options:
+        - DORJ-1.1.0-windows-x64-setup.exe
+        - DORJ-1.1.0-windows-x64-portable.zip
+        - DORJ-1.1.0-windows-x86-setup.exe
+        - DORJ-1.1.0-windows-x86-portable.zip
+        - Not downloaded / documentation issue
+        - Other or unsure
     validations:
       required: true
-  - type: textarea
-    id: environment
+  - type: dropdown
+    id: checksum
     attributes:
-      label: Environment
-      description: Operating system, runtime version, and relevant dependencies.
-      placeholder: "Windows 11, Python 3.11, ..."
+      label: Did you verify SHA-256 against SHA256SUMS.txt?
+      options:
+        - "Yes, matched"
+        - "No, mismatch (do not run the file)"
+        - "No, not checked"
+        - "Not applicable"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version and build
+      description: Run `winver` (for example, Windows 10 22H2, build 19045) and include x64 vs 32-bit Windows.
+      placeholder: "Windows 10 22H2, build 19045, x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode / stage
+      options:
+        - Local/Offline (F7)
+        - Online (self-configured backend)
+        - Startup / UAC / installer
+        - Documentation or download page
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: uac
+    attributes:
+      label: UAC behavior at launch
+      options:
+        - Approved UAC prompt interactively
+        - Did not see a UAC prompt
+        - Win32 error 740 (requires elevation)
+        - Declined the UAC prompt
+        - Not applicable
+        - Unsure
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: Provide clear, minimal steps to reproduce the issue.
-      placeholder: "1. ...\n2. ...\n3. ..."
+      description: Provide clear, minimal steps.
+      placeholder: "1. Downloaded ... and verified SHA-256 ...\n2. Launched ... and approved UAC ...\n3. ..."
     validations:
       required: true
   - type: textarea
-    id: expected
+    id: expected-actual
     attributes:
-      label: Expected behavior
-      placeholder: What did you expect to happen?
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual behavior
-      placeholder: What happened instead?
+      label: Expected vs. actual behavior
+      description: What did you expect to happen, and what happened instead? Include exact error text or outcome state if shown.
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Relevant logs or screenshots
-      description: Redact credentials, tokens, private URLs, and personal information.
+      label: Relevant log lines or screenshots (redacted)
+      description: From %LOCALAPPDATA%\DORJ\logs\dorj.log. Remove usernames, personal paths, tokens, private server URLs, and secrets before posting.
       render: text
     validations:
       required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have removed passwords, tokens, private server details, and personal information from this report.
+          required: true

@@ -1,18 +1,19 @@
 ## Summary
 
-Describe the change and its motivation.
+Describe the documentation or distribution-metadata change and its motivation.
 
 ## Changes
 
-- 
+-
 
 ## Verification
 
-- [ ] Relevant tests or checks were run.
-- [ ] `git diff --check` is clean.
-- [ ] Documentation was updated where needed.
-- [ ] No secrets, credentials, or private data are included.
+- [ ] This change is documentation/metadata only (no binaries, archives, databases, `.env`, secrets, or local config).
+- [ ] Internal links and referenced files resolve.
+- [ ] Markdown renders correctly and `git diff --check` is clean.
+- [ ] Version/checksum/status statements match the verified 1.1.0 release facts, including the unpublished publication status.
+- [ ] Relevant checks or manual link/Markdown verification were run.
 
 ## Screenshots
 
-Add screenshots for user-interface changes when applicable.
+Add screenshots for visual documentation changes when applicable.

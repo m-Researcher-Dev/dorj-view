@@ -1,0 +1,14 @@
+DORJ Desktop 1.1.0 - Proprietary Preview License
+=====================================================
+
+Copyright (c) 2026 DORJ. All rights reserved.
+
+1. Permission is granted to download, install, and run this compiled DORJ Desktop
+   preview binary package solely for personal or internal evaluation of DORJ.
+2. Source code of DORJ is proprietary and is NOT included in or licensed by this
+   package. Redistribution of modified binaries is not permitted.
+3. Third-party components (wxWidgets, libcurl, OpenSSL, zlib, 7-Zip, UnRAR, Vazirmatn
+   font, and related notices) remain governed by their respective licenses; full
+   license texts and notices are included in the 'licenses' directory.
+4. This software is provided "AS IS", without warranty of any kind. Use of Online
+   features requires a separately operated DORJ backend server.
