@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| DORJ Desktop 1.1.0 (prepared; not yet published) | Best-effort security fixes |
+| DORJ Desktop 1.1.0 (published 2026-12-27) | Best-effort security fixes |
 | Older internal 1.0.x builds | Not supported |
 | Unofficial or modified builds | Not supported |
 

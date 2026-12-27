@@ -2,7 +2,7 @@
 
 ## Package contents
 
-A prepared release package contains only the compiled client and its runtime/support files:
+A published release package contains only the compiled client and its runtime/support files:
 
 - `DORJ.exe` — native C++17/wxWidgets desktop client (static C++ runtime; static wxWidgets 3.4.0, OpenSSL 3.0.22, libcurl 8.24.0).
 - `resources/` — Persian UI strings (`fa.json`), Vazirmatn font (SIL OFL 1.1), application icon, and the public CA bundle (`cacert.pem`).

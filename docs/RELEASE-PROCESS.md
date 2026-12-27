@@ -10,7 +10,7 @@ This public repository is the official **binary distribution and user documentat
 
 ## Version 1.1.0 verification summary
 
-The prepared 1.1.0 release assets are the four packages listed in [RELEASE_NOTES.md](../RELEASE_NOTES.md) plus [SHA256SUMS.txt](../SHA256SUMS.txt).
+The published 1.1.0 release assets are the four packages listed in [RELEASE_NOTES.md](../RELEASE_NOTES.md) plus [SHA256SUMS.txt](../SHA256SUMS.txt). They are attached to the [v1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0).
 
 Completed verification:
 
@@ -21,22 +21,22 @@ Completed verification:
 - **Backend product validation (not distributed here):** backend regression suite 336 passed (271 test-only warnings) and functional smoke checks passed; Python dependency audit found no known vulnerabilities.
 - **Platform matrix:** runtime verification limited to Windows 10 22H2 (build 19045) x64; x86 build tested under WOW64. No verification was performed on Windows 7 SP1, 8, 8.1, 11, a 32-bit Windows host, or ARM64.
 
-## Current publication gate (1.1.0)
+## Publication status and gate (1.1.0)
 
-**The 1.1.0 stable release has NOT been published.** The packages and checksum manifest are prepared and verified; publication is intentionally withheld until the following mandatory gate is satisfied:
+**DORJ Desktop 1.1.0 was published on 2026-12-27** via the [v1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0) after package verification and automated validation, following an explicit maintainer decision to publish the verified 1.1.0 build. The production Online backend gate below is **not satisfied**; the release is published with that limitation disclosed:
 
 - **Production HTTPS backend missing:** no persistent production DORJ backend, public domain/DNS, public-CA TLS endpoint, persistent storage/backups, or production Online end-to-end verification exists. The client has an empty baked backend URL; no production URL was invented, and loopback/local test settings are not production infrastructure.
-- **Required before publication:** provision and deploy a persistent production HTTPS backend with backups, configure the client's verified endpoint, update documentation/release notes to reflect actual production availability, verify production `/health`/`/ready`, account/login, Online request modes, job/session delivery, verified download/install and restore drill from the native Windows client, then refresh checksums and re-verify all uploaded release assets before publishing.
+- **Gate status:** the production Online backend gate remains open. Online mode requires a compatible HTTPS backend configured by the user; Local/Offline mode is fully functional without any backend. Future Online-enabled releases should satisfy the gate above before claiming production Online availability.
 - **Disclosed limitations (not hidden):** binaries are unsigned (`NotSigned`) and may show Unknown Publisher/SmartScreen warnings; Authenticode signing is optional and may be added later. Only Windows 10 22H2 x64 was verified; legacy OS versions, Windows 11, 32-bit Windows hosts, and ARM64 are unverified/unsupported as documented. Interactive UAC approval/elevated success paths and packaged GUI click-through remain to be manually verified on an interactive desktop.
 
-## Pre-publication checklist
+## Release verification checklist
 
-1. Verify all changed files are documentation/metadata only — no `.exe`, `.zip`, `.env`, database, key, log, or private configuration committed.
-2. Confirm the repository remains public and the draft release is still unpublished.
-3. Rebuild or sign packages if any binary changes; refresh `SHA256SUMS.txt` and update every checksum reference in documentation.
-4. Verify all four packages against `SHA256SUMS.txt`, inspect package contents, and confirm no secrets are present.
-5. Verify links and Markdown rendering, and confirm the published release contains exactly the four packages plus `SHA256SUMS.txt`.
-6. Upload to GitHub Releases only from a trusted release machine; publish as stable only after the production backend gate above is met.
+1. Confirmed changed files are documentation/metadata/screenshots only — no `.exe`, `.zip`, `.env`, database, key, log, or private configuration committed.
+2. Confirmed the repository is public and the `v1.1.0` release contains exactly the four packages plus `SHA256SUMS.txt`.
+3. Packages were built and verified before publication; any future binary change requires rebuilt packages, a refreshed `SHA256SUMS.txt`, and updated checksum references.
+4. Verified all four packages against `SHA256SUMS.txt`, inspected package contents, and confirmed no secrets are present.
+5. Verified links and Markdown rendering, and confirmed the published release assets match the checksum manifest.
+6. Uploaded to GitHub Releases from the trusted release machine. The 1.1.0 release is published with the Online backend limitation disclosed above; future Online-enabled stable releases should publish only after the production backend gate is met.
 
 ## For users
 

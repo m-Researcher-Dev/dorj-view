@@ -1,8 +1,8 @@
 # Troubleshooting — DORJ Desktop 1.1.0
 
-## No public release is visible yet
+## Downloading the official release
 
-The 1.1.0 release is prepared and verified but not yet published while production HTTPS backend verification is pending. Only use the official [GitHub Releases page](https://github.com/m-Researcher-Dev/dorj-view/releases) once a release appears, and always verify SHA-256 against `SHA256SUMS.txt`. Do not use unofficial mirrors.
+DORJ Desktop 1.1.0 was published on the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0). Download packages only from that release and always verify SHA-256 against `SHA256SUMS.txt` before running them. Online mode requires a compatible self-configured HTTPS backend; no public production backend is provided. Do not use unofficial mirrors.
 
 ## "The requested operation requires elevation" (Win32 error 740)
 

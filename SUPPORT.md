@@ -6,7 +6,7 @@
 - **Bug reports and feature feedback:** open an issue on [m-Researcher-Dev/dorj-view Issues](https://github.com/m-Researcher-Dev/dorj-view/issues).
 - **Security vulnerabilities:** do **not** open a public issue with exploit details. Follow [SECURITY.md](SECURITY.md) instead.
 
-> DORJ Desktop 1.1.0 is prepared and verified but **not yet published as a stable release**. Official downloads will appear on the [GitHub Releases page](https://github.com/m-Researcher-Dev/dorj-view/releases) once publication is unblocked. Do not download packages from unofficial sources.
+> DORJ Desktop 1.1.0 is published on the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0). Official downloads are attached to that release; verify SHA-256 against `SHA256SUMS.txt` before running any package. Online mode requires a compatible self-configured HTTPS backend; no public production backend is provided. Do not download packages from unofficial sources.
 
 ## Before opening an issue
 

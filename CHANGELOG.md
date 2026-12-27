@@ -2,9 +2,9 @@
 
 All notable user-visible changes to DORJ Desktop are documented here. Dates use ISO format (YYYY-MM-DD).
 
-## [1.1.0] - 2026-12-26 (prepared; publication pending)
+## [1.1.0] - 2026-12-27
 
-Version 1.1.0 packages are built, package-verified, and prepared for a future GitHub Release. **No stable public release has been published yet**; publication remains blocked until a persistent production DORJ HTTPS backend is deployed, configured, and verified from the native client. See [RELEASE_NOTES.md](RELEASE_NOTES.md).
+Version 1.1.0 packages were published on [GitHub Releases](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0) on 2026-12-27. The release includes all four Windows packages, the verified checksum manifest, and documentation with genuine 1.1.0 Login and Local/Offline screenshots. Production Online backend verification remains pending and is disclosed below; Online mode requires a compatible self-operated HTTPS backend. See [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ### Added
 - **Local/Offline mode (navigation rail or F7):**
@@ -21,7 +21,7 @@ Version 1.1.0 packages are built, package-verified, and prepared for a future Gi
   - Built-in safe ZIP extractor (stored/deflate, ZipCrypto password support, CRC/size checks, path-traversal/symlink/decompression-bomb protections).
   - Bundled unmodified 7-Zip Extra **26.06** (`tools/7za.exe`) and RARLAB UnRAR **7.30** (`tools/UnRAR.exe`) for 7z/RAR archives, with list-first validation and post-extraction checks.
   - Silent-install recipes for MSI, Inno Setup, NSIS, and WiX Burn packages; interactive GUI fallback for unknown installer types; single-instance mutex; post-install uninstall-registry verification and duplicate-install guard.
-- **Release and distribution metadata:** prepared public packages (Setup EXE and Portable ZIP for x64/x86), verified `SHA256SUMS.txt`, third-party license files, and updated public documentation/screenshots.
+- **Release and distribution metadata:** published public packages (Setup EXE and Portable ZIP for x64/x86), verified `SHA256SUMS.txt`, third-party license files, and updated public documentation with genuine 1.1.0 Login and Local/Offline screenshots.
 - **Per-user NSIS setup installer** (x64/x86): installs to `%LOCALAPPDATA%\Programs\DORJ`, creates Start Menu shortcuts, registers **DORJ Desktop** with DisplayVersion `1.1.0`, and includes a clean uninstaller; setup itself requires no elevation.
 
 ### Changed
@@ -31,11 +31,11 @@ Version 1.1.0 packages are built, package-verified, and prepared for a future Gi
 - Public documentation reorganized around the binary-only distribution repository (public downloads via GitHub Releases; source and backend remain private).
 
 ### Security and verification
-- Prepared packages verified: `SHA256SUMS.txt` 4/4 OK; portable ZIPs 17 entries each; setup silent install/uninstall verified x64/x86; no `.env`, database, or key material; system-DLL-only imports; Authenticode `NotSigned`; security string scan clean; bundled extractor tools unmodified.
+- Published packages verified: `SHA256SUMS.txt` 4/4 OK; portable ZIPs 17 entries each; setup silent install/uninstall verified x64/x86; no `.env`, database, or key material; system-DLL-only imports; Authenticode `NotSigned`; security string scan clean; bundled extractor tools unmodified.
 - Final automated validation on Windows 10 22H2 x64: native x64 **2189** / x86 **2185** unit-engine checks passed, x64/x86 real-install **319** each passed, backend regression **336 passed** (with 271 test-only warnings), backend functional smoke passed, and Python dependency audit reported no known vulnerabilities.
 
-### Known limitations and publication status
-- No public production backend URL exists; Online mode requires a self-operated compatible HTTPS backend. Production HTTPS Online end-to-end verification is pending, which blocks stable publication.
+### Known limitations
+- No public production backend URL exists; Online mode requires a self-operated compatible HTTPS backend. Production HTTPS Online end-to-end verification remains pending; the 1.1.0 release was published with this limitation disclosed rather than claiming production Online availability.
 - Binaries are unsigned (`NotSigned`); Unknown Publisher/SmartScreen warnings may appear. Authenticode signing is optional for this release and planned as future hardening.
 - Runtime verified on Windows 10 22H2 x64 only (x64 and x86 builds); Windows 7 SP1/8/8.1/11 and 32-bit Windows hosts are unverified; Windows ARM64 is unsupported/unverified.
 - Interactive UAC approval, elevated installer success paths, and automated packaged GUI click-through were not verified on the non-elevated audit host (error `740`); manual interactive desktop QA remains required.

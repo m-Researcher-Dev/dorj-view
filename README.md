@@ -11,9 +11,9 @@
 </div>
 
 > [!IMPORTANT]
-> **Publication status — not yet published.** DORJ Desktop **1.1.0** packages and checksums have been built and verified, but **no public stable release has been published yet**. Publication remains blocked until a persistent production DORJ HTTPS backend is deployed, configured, and verified from the native Windows client.
+> **Publication status — published.** **DORJ Desktop 1.1.0** was published on **2026-12-27** and is available from the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0).
 >
-> **Local/Offline mode is independent of any backend** and requires no account, server, or network connection. This repository is the official public download and documentation page. Application source code, backend source code, databases, secrets, and infrastructure are not distributed here.
+> **Online mode notice:** No public production DORJ HTTPS backend is operated for this release. Online mode requires a compatible DORJ HTTPS backend that you configure yourself. **Local/Offline mode works independently of any backend** and requires no account, server, or network connection. This repository is the official public download and documentation page. Application source code, backend source code, databases, secrets, and infrastructure are not distributed here.
 
 ---
 
@@ -42,21 +42,21 @@ The client supports both **x64** and **x86** Windows targets and is distributed 
 
 ## Release status and downloads
 
-**DORJ Desktop 1.1.0 is prepared and package-verified, but it is not yet published as a stable public release.** See [docs/RELEASE-PROCESS.md](docs/RELEASE-PROCESS.md) for the current publication gate.
+**DORJ Desktop 1.1.0 is published** on the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0) (2026-12-27). All official downloads are attached to that release. See [docs/RELEASE-PROCESS.md](docs/RELEASE-PROCESS.md) for the release policy and verification record.
 
-All official downloads will be published from the **[GitHub Releases page](https://github.com/m-Researcher-Dev/dorj-view/releases)**. No public release is currently visible there because publication is waiting for production HTTPS backend verification. Do not download DORJ packages from unofficial sources.
+Do not download DORJ packages from unofficial sources.
 
-### Prepared 1.1.0 release assets
+### Published 1.1.0 release assets
 
 | File | Architecture | Edition | Size (bytes) |
 | --- | --- | --- | ---: |
-| `DORJ-1.1.0-windows-x64-setup.exe` | 64-bit (x64) | Setup installer | 7,273,003 |
-| `DORJ-1.1.0-windows-x64-portable.zip` | 64-bit (x64) | Portable ZIP | 9,496,057 |
-| `DORJ-1.1.0-windows-x86-setup.exe` | 32-bit (x86) | Setup installer | 7,398,322 |
-| `DORJ-1.1.0-windows-x86-portable.zip` | 32-bit (x86) | Portable ZIP | 9,540,534 |
+| [DORJ-1.1.0-windows-x64-setup.exe](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x64-setup.exe) | 64-bit (x64) | Setup installer | 7,273,003 |
+| [DORJ-1.1.0-windows-x64-portable.zip](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x64-portable.zip) | 64-bit (x64) | Portable ZIP | 9,496,057 |
+| [DORJ-1.1.0-windows-x86-setup.exe](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x86-setup.exe) | 32-bit (x86) | Setup installer | 7,398,322 |
+| [DORJ-1.1.0-windows-x86-portable.zip](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x86-portable.zip) | 32-bit (x86) | Portable ZIP | 9,540,534 |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | — | SHA-256 manifest for the four files above | 402 |
 
-The verified checksum manifest is also available in this repository at [SHA256SUMS.txt](SHA256SUMS.txt). It lists the exact SHA-256 digests of the four packages; the release notes include the same digests for review.
+The release contains exactly these five assets. The verified checksum manifest is also available in this repository at [SHA256SUMS.txt](SHA256SUMS.txt). It lists the exact SHA-256 digests of the four packages; the release notes include the same digests for review.
 
 ### Which edition should I choose?
 
@@ -147,24 +147,19 @@ DORJ.exe --server https://your-dorj-server.example
 - The `DORJ_API_BASE_URL` environment variable overrides the saved URL for the current process without writing it to disk.
 - The account/billing backend included in the product's development stack uses a sandbox payment provider, not a live payment gateway; billing features are not part of Local/Offline mode.
 
-The production HTTPS backend, public DNS/domain, CA-validated TLS endpoint, persistence/backups, and production Online end-to-end verification are **not yet provisioned**; this is why the stable public release is currently blocked.
+The production HTTPS backend, public domain/DNS, CA-validated TLS endpoint, persistence/backups, and production Online end-to-end verification are **not provisioned or verified in this release**. DORJ Desktop 1.1.0 is published for Local/Offline use and optional self-configured Online use with this limitation disclosed.
 
 ---
 
-## Screenshots (representative)
-
-> The screenshots below were captured from an earlier **1.0.0 test build** (using the test account `e2e`) to illustrate the native wxWidgets layout. DORJ 1.1.0 adds the Local/Offline workflow, updated installation outcome reporting, and consistent 1.1.0 versioning. New 1.1.0 captures will be added after interactive desktop QA.
+## Screenshots (DORJ Desktop 1.1.0)
 
 <p align="center">
-  <img src="screenshots/home.png" alt="DORJ home screen from the 1.0.0 test build" width="48%">
-  <img src="screenshots/recommendation.png" alt="DORJ recommendation screen from the 1.0.0 test build" width="48%">
+  <img src="screenshots/login.png" alt="DORJ Desktop 1.1.0 login screen with no backend configured" width="48%">
+  <img src="screenshots/local-offline.png" alt="DORJ Desktop 1.1.0 Local/Offline scan showing a discovered DORJ setup package" width="48%">
 </p>
-<p align="center"><em>Home request screen and recommendation result (1.0.0 test build).</em></p>
+<p align="center"><em>DORJ Desktop 1.1.0 Login screen (no backend configured) and Local/Offline folder scan showing a discovered DORJ 1.1.0 setup package.</em></p>
 
-<p align="center">
-  <img src="screenshots/apps.png" alt="DORJ apps screen from the 1.0.0 test build" width="48%">
-</p>
-<p align="center"><em>Apps view (1.0.0 test build).</em></p>
+> **Capture note:** These are genuine **1.1.0** UI captures from a build compiled from the identical 1.1.0 source and resources with the launch manifest set to `asInvoker` so it could run in the non-elevated capture session; the published binaries retain the `requireAdministrator` manifest. The Local/Offline scan used a folder containing `DORJ-1.1.0-windows-x64-setup.exe`. Online account screens require a compatible backend; no public backend is provided.
 
 ---
 
@@ -197,7 +192,7 @@ Full compatibility details: [docs/SYSTEM-REQUIREMENTS.md](docs/SYSTEM-REQUIREMEN
 
 ## Known limitations (1.1.0)
 
-1. **No public production Online backend:** Online mode requires your own compatible HTTPS backend; the client has no baked server URL. Publication of the stable release is blocked until a production HTTPS backend is deployed, configured, and verified from the native client.
+1. **No public production Online backend:** Online mode requires your own compatible HTTPS backend; the client has no baked server URL. Production Online backend verification remains pending, and Online features are not verified against a public service in this release.
 2. **Unsigned binaries:** `NotSigned`; Unknown Publisher / SmartScreen warnings may appear; Authenticode signing is not available in this release.
 3. **Verified OS/architecture scope only:** verified on Windows 10 22H2 x64 with x64 and x86 builds; Windows 7 SP1/8/8.1/11 and 32-bit Windows hosts are unverified; ARM64 is unsupported.
 4. **Interactive UAC/GUI success path unverified in automation:** packaged launch returns Win32 error 740 in the non-elevated audit environment; manual desktop QA with UAC approval remains required.
@@ -217,7 +212,7 @@ Full compatibility details: [docs/SYSTEM-REQUIREMENTS.md](docs/SYSTEM-REQUIREMEN
 - [Troubleshooting](docs/TROUBLESHOOTING.md) — common errors (UAC 740, SmartScreen, server configuration, Local scan results).
 - [Release notes](RELEASE_NOTES.md) — DORJ Desktop 1.1.0 changes, downloads, and limitations.
 - [Changelog](CHANGELOG.md) — version history.
-- [Release policy & verification](docs/RELEASE-PROCESS.md) — binary-only distribution policy and current publication gate.
+- [Release policy & verification](docs/RELEASE-PROCESS.md) — binary-only distribution policy, publication status, and verification notes.
 - [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
 - [License](LICENSE.txt) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Full third-party license texts](licenses/)
 - [Verified SHA-256 manifest](SHA256SUMS.txt)

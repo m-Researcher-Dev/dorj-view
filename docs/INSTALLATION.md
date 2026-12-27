@@ -1,6 +1,6 @@
 # Installation Guide — DORJ Desktop 1.1.0
 
-> **Release availability:** DORJ Desktop 1.1.0 packages are prepared and verified, but **no stable public release has been published yet**. Official downloads will appear on the [GitHub Releases page](https://github.com/m-Researcher-Dev/dorj-view/releases) once publication is unblocked. Do not install packages from unofficial sources.
+> **Release availability:** DORJ Desktop 1.1.0 is published on the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0). Download only from that release and verify SHA-256 before running any package. Online mode requires a compatible self-configured HTTPS backend; no public production backend is provided. Do not install packages from unofficial sources.
 
 ## 1. Choose your download
 
@@ -15,7 +15,7 @@ The 1.1.0 release provides four packages plus the checksum manifest:
 - Not sure about your architecture? Open **Settings → System → About** and check **System type**: use **x64** for a 64-bit operating system, or **x86** for a 32-bit operating system. The x86 build can also run on 64-bit Windows under WOW64, but x64 is recommended.
 - **Setup** installs per-user, creates Start Menu shortcuts, registers **DORJ Desktop** in Windows Settings → Apps, and includes an uninstaller.
 - **Portable** is a ZIP that runs from a folder without installation.
-- Only the five files listed in [RELEASE_NOTES.md](../RELEASE_NOTES.md) are part of the prepared release. The package files are not stored in Git history.
+- Only the five files listed in [RELEASE_NOTES.md](../RELEASE_NOTES.md) are part of the published release. The package files are not stored in Git history.
 
 ## 2. Verify SHA-256 before running anything
 

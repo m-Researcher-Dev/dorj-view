@@ -2,11 +2,11 @@
 
 **Version:** 1.1.0 (native PE version `1.1.0.0`)
 
-**Date:** 2026-12-26
+**Date:** 2026-12-27
 
-**Status:** Prepared and package-verified — **not yet published**
+**Status:** Published — [GitHub Release v1.1.0](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0)
 
-> **Publication status:** DORJ Desktop 1.1.0 packages and checksums are prepared and verified, but **no stable public release has been published yet**. Publication remains blocked until a persistent production DORJ HTTPS backend is deployed, configured, and verified from the native Windows client. See [docs/RELEASE-PROCESS.md](docs/RELEASE-PROCESS.md).
+> **Publication status:** DORJ Desktop 1.1.0 packages and checksums were published on GitHub Releases on **2026-12-27**. Production Online backend verification remains pending and is disclosed below; see [docs/RELEASE-PROCESS.md](docs/RELEASE-PROCESS.md).
 >
 > **Online mode notice:** No public production DORJ backend is operated for this release. Online mode requires a compatible DORJ HTTPS backend that you operate yourself or have been given access to. Local/Offline mode works fully without an account, backend, or network connection.
 
@@ -34,21 +34,21 @@
 
 ## Downloads
 
-When published, all official downloads will be available from the [DORJ Releases page](https://github.com/m-Researcher-Dev/dorj-view/releases). No public stable release is currently published. The prepared release contains these five files only:
+All official downloads are available from the [DORJ 1.1.0 GitHub Release](https://github.com/m-Researcher-Dev/dorj-view/releases/tag/v1.1.0). The release contains exactly these five files:
 
 | File | Architecture | Edition | Size (bytes) |
 | --- | --- | --- | ---: |
-| `DORJ-1.1.0-windows-x64-setup.exe` | 64-bit (x64) | Setup installer | 7,273,003 |
-| `DORJ-1.1.0-windows-x64-portable.zip` | 64-bit (x64) | Portable ZIP | 9,496,057 |
-| `DORJ-1.1.0-windows-x86-setup.exe` | 32-bit (x86) | Setup installer | 7,398,322 |
-| `DORJ-1.1.0-windows-x86-portable.zip` | 32-bit (x86) | Portable ZIP | 9,540,534 |
-| `SHA256SUMS.txt` | — | SHA-256 checksum manifest | 402 |
+| [DORJ-1.1.0-windows-x64-setup.exe](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x64-setup.exe) | 64-bit (x64) | Setup installer | 7,273,003 |
+| [DORJ-1.1.0-windows-x64-portable.zip](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x64-portable.zip) | 64-bit (x64) | Portable ZIP | 9,496,057 |
+| [DORJ-1.1.0-windows-x86-setup.exe](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x86-setup.exe) | 32-bit (x86) | Setup installer | 7,398,322 |
+| [DORJ-1.1.0-windows-x86-portable.zip](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/DORJ-1.1.0-windows-x86-portable.zip) | 32-bit (x86) | Portable ZIP | 9,540,534 |
+| [`SHA256SUMS.txt`](https://github.com/m-Researcher-Dev/dorj-view/releases/download/v1.1.0/SHA256SUMS.txt) | — | SHA-256 checksum manifest | 402 |
 
 - **Setup installer:** Install per-user into `%LOCALAPPDATA%\Programs\DORJ`, create Start Menu shortcuts, register **DORJ Desktop** in Windows Settings → Apps, and include an uninstaller. The installer itself does not require administrator elevation.
 - **Portable ZIP:** Extract to a writable folder and run `DORJ.exe`; no installation or uninstaller is required. Keep the extracted folder layout intact.
 - **Choose x64** for 64-bit Windows (recommended on most PCs) and **x86** for 32-bit Windows. The x86 build can also run on 64-bit Windows under WOW64.
 
-### SHA-256 checksums (prepared 1.1.0 assets)
+### SHA-256 checksums (published 1.1.0 assets)
 
 ```text
 6c7c400d7fa472e05f4f129b6be52d07b719f2bbe6e0d01be871206a4d8a4222  DORJ-1.1.0-windows-x64-portable.zip
@@ -58,6 +58,16 @@ f5eb6f2559c1af365f4929afd81c1b30cdc65afdf940db97b1fe453fa27cda82  DORJ-1.1.0-win
 ```
 
 The same digests are stored in [SHA256SUMS.txt](SHA256SUMS.txt).
+
+### Screenshots (DORJ Desktop 1.1.0)
+
+<p align="center">
+  <img src="screenshots/login.png" alt="DORJ Desktop 1.1.0 login screen with no backend configured" width="48%">
+  <img src="screenshots/local-offline.png" alt="DORJ Desktop 1.1.0 Local/Offline scan showing a discovered DORJ setup package" width="48%">
+</p>
+<p align="center"><em>DORJ Desktop 1.1.0 Login screen (no backend configured) and Local/Offline folder scan showing a discovered DORJ 1.1.0 setup package.</em></p>
+
+> Captured from a build using the identical 1.1.0 source and resources with the launch manifest set to `asInvoker` for the non-elevated capture session; the published binaries retain `requireAdministrator`. Online account screens require a compatible backend; no public backend is provided.
 
 ## Installation Instructions
 
@@ -112,7 +122,7 @@ Remote server URLs must use `https://`; plain `http://` is accepted only for loo
   ```
   The output must match the corresponding entry in `SHA256SUMS.txt`. Do not run packages from unofficial sources or with mismatched digests.
 - **Binaries are NOT Authenticode-signed (`NotSigned`).** Windows may show an **Unknown Publisher** or **Windows SmartScreen** warning when downloading or running them. This release does not claim SmartScreen warnings are absent. Verify SHA-256 checksums before running. Authenticode signing may be introduced in a future release; no fake or self-signed certificate is used.
-- **No secrets in release packages:** prepared packages contain no databases, `.env` files, credentials, private keys, or backend secrets. The client has no baked-in backend URL in this release (`DORJ_DEFAULT_API_BASE_URL=""`). Only the public CA bundle `resources/cacert.pem` is included for HTTPS trust.
+- **No secrets in release packages:** the released packages contain no databases, `.env` files, credentials, private keys, or backend secrets. The client has no baked-in backend URL in this release (`DORJ_DEFAULT_API_BASE_URL=""`). Only the public CA bundle `resources/cacert.pem` is included for HTTPS trust.
 - **Transport and local safety:** TLS 1.2+ is enforced for remote servers via OpenSSL; Local/Offline folder scans never execute candidates or follow links/reparse points; unknown executables require confirmation; extraction validates paths and limits.
 
 ## System Requirements
@@ -141,7 +151,7 @@ Remote server URLs must use `https://`; plain `http://` is accepted only for loo
 
 ## Verification Performed
 
-- `SHA256SUMS.txt` validated against all four prepared packages: **4/4 OK**.
+- `SHA256SUMS.txt` validated against all four published packages: **4/4 OK**.
 - Both portable ZIPs verified with 17 entries each and payloads matching the verified packages; no `.env`, database, or key material present.
 - Silent Setup install/uninstall verified for x64 and x86: 18 installed files match payload plus `Uninstall.exe`, registry `DisplayVersion=1.1.0`, Start Menu shortcut created and removed, install folder/registry/uninstaller cleaned up.
 - PE versions `1.1.0.0`; imports are Windows system DLLs only; Authenticode status `NotSigned`; security string scan clean; bundled extractor tools unmodified.
